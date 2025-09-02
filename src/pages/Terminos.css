@@ -1,0 +1,132 @@
+/* ---------- Layout base ---------- */
+.terminos-page {
+  min-height: 100vh;
+  background: #f7f8fb;
+  color: #27303f;
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.terminos-card {
+  width: 100%;
+  max-width: 920px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(20, 40, 80, 0.08);
+  box-sizing: border-box;
+}
+
+/* ---------- Tipografía ---------- */
+.terminos-title {
+  font-size: clamp(1.8rem, 2.2vw, 2.2rem);
+  font-weight: 800;
+  color: #1e3a8a; /* azul confiable */
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.terminos-intro {
+  color: #5a6b85;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.terminos-section {
+  margin: 1.25rem 0 1.5rem;
+  padding: 1rem 0;
+  border-top: 1px solid #edf1f7;
+}
+
+.terminos-section:first-of-type {
+  border-top: none;
+}
+
+.terminos-section h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin: 0 0 0.5rem;
+}
+
+.terminos-section p {
+  margin: 0.5rem 0;
+  line-height: 1.8;
+  color: #2f3a4f;
+}
+
+.terminos-section ul {
+  margin: 0.5rem 0 0.75rem 1.25rem;
+  padding: 0;
+}
+
+.terminos-section li {
+  margin: 0.35rem 0;
+  line-height: 1.7;
+}
+
+/* ---------- Enlaces ---------- */
+.terminos-link,
+.terminos-card a {
+  color: #2563eb;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(37, 99, 235, 0.4);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.terminos-link:hover,
+.terminos-card a:hover {
+  color: #1d4ed8;
+  border-bottom-color: rgba(29, 78, 216, 0.7);
+}
+
+/* ---------- Pie / navegación ---------- */
+.terminos-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.terminos-back {
+  font-weight: 600;
+}
+
+.terminos-updated {
+  font-size: 0.9rem;
+  color: #7183a3;
+}
+
+/* ---------- Accesibilidad / estados ---------- */
+:focus-visible {
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 640px) {
+  .terminos-card {
+    padding: 1.25rem;
+    border-radius: 14px;
+  }
+  .terminos-section h2 {
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------- caja de aviso ---------- */
+.notice {
+  background: #f0f7ff;
+  border: 1px solid #dbeafe;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  color: #1e3a8a;
+  font-size: 0.95rem;
+  margin: 0.75rem 0 0.25rem;
+}

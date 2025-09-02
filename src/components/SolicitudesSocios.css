@@ -1,0 +1,81 @@
+/* ==========================================
+   Tabla de solicitudes
+   ========================================== */
+.solicitudes-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Encabezados y celdas */
+.solicitudes-table th,
+.solicitudes-table td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+}
+
+/* Encabezado de tabla */
+.solicitudes-table th {
+  background-color: #1abc9c;
+  color: white;
+}
+
+/* ==========================================
+   Estados de solicitudes
+   ========================================== */
+.estado-pendiente {
+  background-color: #f39c12;
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+}
+
+.estado-aprobado {
+  background-color: #2ecc71;
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+}
+
+.estado-rechazado {
+  background-color: #e74c3c;
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+}
+
+/* ==========================================
+   Botones de acción
+   ========================================== */
+.btn-aprobar,
+.btn-rechazar {
+  padding: 0.5rem 0.9rem;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-right: 0.5rem;
+  color: white;
+}
+
+/* Botón aprobar */
+.btn-aprobar {
+  background-color: #2ecc71;
+}
+
+.btn-aprobar:hover {
+  background-color: #27ae60;
+}
+
+/* Botón rechazar */
+.btn-rechazar {
+  background-color: #e74c3c;
+}
+
+.btn-rechazar:hover {
+  background-color: #c0392b;
+}

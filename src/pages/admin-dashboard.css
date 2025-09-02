@@ -1,0 +1,250 @@
+:root {
+  --color-primary: #2a9d8f;
+  --color-primary-dark: hsl(172, 56%, 28%);
+  --color-primary-light: #ffffff;
+  --color-accent: #1f6f64;
+  --color-accent-light: hsl(0, 0%, 0%);
+  --color-bg: #e0f7f4;
+  --color-content-bg: #ffffff;
+  --color-text-light: #000000;
+  --color-text-dark: #1e1e1e;
+  --color-shadow: rgba(0, 0, 0, 0.2);
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Contenedor principal ocupa toda la pantalla */
+.dashboard-wrapper {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  font-family: var(--font-family);
+  background-color: var(--color-bg);
+  color: var(--color-text-dark);
+  overflow: hidden;
+}
+
+/* Sidebar: ancho fijo y fondo primario */
+.sidebar {
+  width: 280px;
+  background-color: var(--color-primary-dark);
+  color: white;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Título del sidebar */
+.sidebar h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+  text-align: center;
+  color: var(--color-primary-light);
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.3);
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+/* Lista de navegación como botones grandes */
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.nav-list li {
+  width: 100%;
+}
+
+.nav-list button {
+  width: 100%;
+  background-color: var(--color-primary);
+  border: none;
+  padding: 1.2rem 1.4rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--color-text-light);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  text-align: center;
+  user-select: none;
+  box-shadow: 0 6px 15px var(--color-shadow);
+  display: block;
+}
+
+.nav-list button:hover,
+.nav-list button:focus-visible {
+  background-color: var(--color-primary-dark);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+  transform: translateY(-4px) scale(1.02);
+  outline: none;
+}
+
+.nav-list button.active {
+  background-color: var(--color-accent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  color: white;
+  transform: scale(1.03);
+}
+
+/* Logout button wrapper */
+.logout-wrapper {
+  margin-top: 3rem;
+  transition: all 0.3s ease;
+}
+
+/* Content area: ocupa el resto */
+.content-area {
+  flex-grow: 1;
+  padding: 3rem;
+  overflow-y: auto;
+  background-color: var(--color-content-bg);
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  transition: background-color 0.4s ease;
+}
+
+/* Encabezado y texto en content area */
+.content-area > h1 {
+  font-size: 2.4rem;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+  user-select: none;
+  opacity: 0;
+  animation: fadeIn 0.6s forwards;
+}
+
+.content-area > p {
+  font-size: 1.15rem;
+  color: var(--color-text-light);
+  margin-bottom: 1.7rem;
+  user-select: none;
+  opacity: 0;
+  animation: fadeIn 0.8s forwards;
+  animation-delay: 0.1s;
+}
+
+.content-area hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeIn 0.8s forwards;
+  animation-delay: 0.2s;
+}
+
+/* Mensajes de éxito (ej. código generado) */
+.codigo-exito p {
+  background-color: #e6f7ff;
+  padding: 1rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+  border: 1px solid #91d5ff;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  text-align: center;
+  user-select: none;
+  box-shadow: 0 4px 12px rgba(145, 213, 255, 0.6);
+  opacity: 0;
+  animation: fadeInUp 0.5s forwards;
+}
+
+/* Scrollbar personalizado para content area */
+.content-area::-webkit-scrollbar {
+  width: 12px;
+}
+
+.content-area::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary-light);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.content-area::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-accent);
+}
+
+.content-area::-webkit-scrollbar-track {
+  background-color: var(--color-bg);
+}
+
+/* Animaciones keyframes */
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive: para pantallas pequeñas el sidebar se vuelve barra superior */
+@media (max-width: 768px) {
+  .dashboard-wrapper {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 1rem 1rem;
+    flex-direction: row;
+    justify-content: space-around;
+    box-shadow: none;
+  }
+
+  .sidebar h2 {
+    display: none;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .nav-list button {
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px var(--color-shadow);
+  }
+
+  .logout-wrapper {
+    margin-top: 0.8rem;
+    width: 100%;
+    text-align: center;
+  }
+
+  .content-area {
+    padding: 2rem 1rem;
+  }
+}
+
+/* Icono del panel admin debajo del título */
+.panel-icon {
+  text-align: center;
+  margin-bottom: 2rem; 
+}
+
+.panel-icon img {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel-icon img:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.45);
+}

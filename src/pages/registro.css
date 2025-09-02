@@ -1,0 +1,305 @@
+/* Animaciones */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Contenedor general */
+.registro-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom right, #e0f7f4, #ffffff);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding: 1rem;
+  box-sizing: border-box;
+  z-index: 1;
+  animation: slideInUp 0.6s ease-out;
+}
+
+/* Tarjeta de registro */
+.registro-card {
+  background-color: white;
+  padding: 2.5rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  color: #333;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+.registro-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #2a9d8f;
+}
+
+/* Inputs generales */
+.registro-card input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  border: 1.7px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: #f9f9f9;
+  color: #333;
+  transition: border 0.3s ease, background-color 0.3s ease;
+  box-sizing: border-box;
+}
+
+.registro-card input:focus {
+  border-color: #2a9d8f;
+  outline: none;
+  background-color: #fff;
+}
+
+/* Estilos específicos para input type=date para evitar marca de agua o placeholder no deseado */
+.registro-card input[type="date"] {
+  background: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Para navegadores Webkit (Chrome, Safari) */
+.registro-card input[type="date"]::-webkit-inner-spin-button,
+.registro-card input[type="date"]::-webkit-clear-button {
+  display: none;
+}
+
+/* Para Firefox */
+.registro-card input[type="date"]::-moz-calendar-picker-indicator {
+  filter: invert(35%) sepia(100%) saturate(200%) hue-rotate(130deg);
+  cursor: pointer;
+}
+
+/* Placeholder invisible para evitar confusión */
+.registro-card input[type="date"]::placeholder {
+  color: transparent;
+}
+
+/* Para asegurar que no aparezca texto tipo marca de agua */
+.registro-card input[type="date"]::-webkit-datetime-edit-text,
+.registro-card input[type="date"]::-webkit-datetime-edit-month-field,
+.registro-card input[type="date"]::-webkit-datetime-edit-day-field,
+.registro-card input[type="date"]::-webkit-datetime-edit-year-field {
+  color: #333;
+  font-size: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Botón de registro */
+.registro-card button {
+  background-color: #2a9d8f;
+  color: white;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.registro-card button:hover {
+  background-color: #21867a;
+}
+
+/* Enlaces adicionales */
+.registro-card .links {
+  margin-top: 1.2rem;
+  font-size: 0.9rem;
+}
+
+.registro-card .links a {
+  color: #2a9d8f;
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 0.3rem;
+  transition: color 0.3s ease;
+}
+
+.registro-card .links a:hover {
+  color: #21867a;
+}
+
+/* Mensajes de error */
+.error-message {
+  color: red;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+/* Enlace para volver */
+.back-link {
+  display: block;
+  margin-bottom: 1rem;
+  text-align: left;
+  color: #2a9d8f;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: #21867a;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .registro-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .registro-card h2 {
+    font-size: 1.5rem;
+  }
+
+  .registro-card button {
+    font-size: 1rem;
+  }
+}
+
+/* Modal de código de invitación */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  animation: slideInUp 0.5s ease forwards;
+}
+
+.modal-content input[type="text"] {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  margin: 1rem 0;
+  border: 1.7px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: #f9f9f9;
+  color: #333;
+  box-sizing: border-box;
+}
+
+.modal-content button {
+  padding: 0.9rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.modal-content button[type="submit"] {
+  background-color: #2a9d8f;
+  color: white;
+}
+
+.modal-content button[type="submit"]:hover {
+  background-color: #21867a;
+}
+
+.modal-content button[type="button"] {
+  background-color: #ccc;
+  color: #333;
+}
+
+.modal-content button[type="button"]:hover {
+  background-color: #b3b3b3;
+}
+
+/* Loading overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(255, 255, 255, 0.85);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid #2a9d8f;
+  border-top: 5px solid transparent;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+.loading-overlay p {
+  font-size: 1.2rem;
+  color: #2a9d8f;
+  font-weight: 600;
+}
